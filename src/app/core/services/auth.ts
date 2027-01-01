@@ -65,7 +65,8 @@ export class Auth {
     return this.supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: `${window.location.origin}/dashboard`,
+        // redirectTo: `${window.location.origin}/dashboard`, //Broken when deployed by using this line
+        redirectTo: new URL('dashboard', document.baseURI).toString(),
       },
     });
   }
