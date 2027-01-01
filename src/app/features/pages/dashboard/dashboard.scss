@@ -11,6 +11,10 @@
   min-height: 100vh;
 }
 
+.mobile {
+  display: none;
+}
+
 /* Sidebar */
 
 .sidebar {
@@ -694,4 +698,14 @@
   .account-row {
     gap: 10px;
   }
+
+  .mobile {
+    display: flex;
+  }
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }

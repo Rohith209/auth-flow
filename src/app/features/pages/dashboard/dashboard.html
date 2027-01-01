@@ -7,8 +7,9 @@
       <span class="brand-mark">
         <span class="material-symbols-outlined">shield_lock</span>
       </span>
-      <span class="brand-name">AuthFlow</span>
+      <span class="brand-name">Auth Flow</span>
     </a>
+
 
     <div class="sidebar-section">
       <span class="sidebar-label">WORKSPACE</span>
@@ -24,6 +25,8 @@
           <span>My Profile</span>
         </a>
       </nav>
+
+
     </div>
 
     <div class="sidebar-bottom">
@@ -35,13 +38,8 @@
         </div>
       </div>
 
-      <button type="button" class="nav-item signout-button" (click)="signout()">
-        <span class="material-symbols-outlined">logout</span>
-        <span>Sign out</span>
-      </button>
-
       <div class="sidebar-footer">
-        <span>AuthFlow</span>
+        <span>Auth Flow</span>
         <span>v1.0.0</span>
       </div>
     </div>
@@ -58,16 +56,22 @@
         <span class="material-symbols-outlined">chevron_right</span>
         <strong>Overview</strong>
       </div>
+      <div class="topbar">
+        <div class="topbar-user">
+          <div class="user-details">
+            <strong>{{ fullName() }}</strong>
+            <span>{{ email() }}</span>
+          </div>
 
-      <div class="topbar-user">
-        <div class="user-details">
-          <strong>{{ fullName() }}</strong>
-          <span>{{ email() }}</span>
+          <div class="avatar">
+            {{ initials() }}
+          </div>
         </div>
+        <button type="button" class="nav-item signout-button mobile" (click)="signout()">
+          <span class="material-symbols-outlined">logout</span>
+          <span>Sign out</span>
+        </button>
 
-        <div class="avatar">
-          {{ initials() }}
-        </div>
       </div>
     </header>
 
@@ -90,7 +94,7 @@
       <!-- Welcome card -->
       <section class="welcome-card">
         <div class="welcome-content">
-          <span class="welcome-label">WELCOME TO AUTHFLOW</span>
+          <span class="welcome-label">WELCOME TO Auth Flow</span>
           <h2>Your account, all in one place.</h2>
           <p>
             Manage your personal information and keep track

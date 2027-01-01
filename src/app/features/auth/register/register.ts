@@ -82,4 +82,19 @@ export class Register {
       this.loading.set(false);
     }
   }
+
+  async onGoogleSignup(): Promise<void> {
+    this.errorMessage.set('');
+    this.successMessage.set('');
+
+    try {
+      const { error } = await this.authSvc.googleSignin();
+
+      if (error) {
+        this.errorMessage.set(error.message);
+      }
+    } catch (error) {
+      this.errorMessage.set('Unable to sign up with Google. Please try again.');
+    }
+  }
 }
