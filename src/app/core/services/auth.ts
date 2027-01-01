@@ -74,7 +74,7 @@ export class Auth {
   //Reset Password
   async resetPwd(email: string) {
     return this.supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/reset-password`,
+      redirectTo: new URL('reset-password', document.baseURI).toString(),
     });
   }
 
