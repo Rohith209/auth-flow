@@ -1,0 +1,252 @@
+<div class="auth-page">
+
+  <!-- Left branding panel -->
+  <section class="auth-brand-panel">
+
+    <a class="brand-logo" routerLink="/login">
+      <span class="brand-mark">A</span>
+      <span>Auth Flow</span>
+    </a>
+
+    <div class="brand-content">
+      <span class="brand-eyebrow">YOUR NEXT CHAPTER STARTS HERE</span>
+
+      <h1>
+        Make it yours.
+        <span>Start today.</span>
+      </h1>
+
+      <p>
+        Create your account and get access to
+        a secure, personalized digital experience.
+      </p>
+
+      <div class="brand-highlight">
+        <div class="highlight-icon">
+          <span class="material-symbols-outlined">
+            verified_user
+          </span>
+        </div>
+
+        <div>
+          <strong>Built around your privacy</strong>
+          <span>Your information stays yours.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="brand-footer">
+      <span>© 2027 AuthFlow</span>
+      <span>Secure by design.</span>
+    </div>
+
+  </section>
+
+  <!-- Right registration panel -->
+  <section class="auth-form-panel">
+
+    <div class="auth-form-container">
+
+      <div class="form-heading">
+        <span class="form-eyebrow">CREATE YOUR ACCOUNT</span>
+
+        <h2>Get started</h2>
+
+        <p>Fill in your details to create your account.</p>
+      </div>
+
+      <button type="button" class="social-button" [disabled]="loading()">
+        <span class="social-icon">G</span>
+        Sign up with Google
+      </button>
+
+      <div class="form-divider">
+        <span></span>
+        <small>OR REGISTER WITH EMAIL</small>
+        <span></span>
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate>
+
+        <!-- Full name -->
+        <div class="form-field">
+          <label for="fullName">Full name</label>
+
+          <div class="input-wrapper">
+            <span class="material-symbols-outlined input-icon">
+              person
+            </span>
+
+            <input id="fullName" type="text" formControlName="fullName" placeholder="Enter your full name"
+              autocomplete="name" />
+          </div>
+
+          @if (
+          registerForm.controls['fullName'].touched &&
+          registerForm.controls['fullName'].hasError('required')
+          ) {
+          <span class="field-error">Full name is required.</span>
+          }
+
+          @if (
+          registerForm.controls['fullName'].touched &&
+          registerForm.controls['fullName'].hasError('minlength')
+          ) {
+          <span class="field-error">Name must contain at least 2 characters.</span>
+          }
+        </div>
+
+        <!-- Email -->
+        <div class="form-field">
+          <label for="email">Email address</label>
+
+          <div class="input-wrapper">
+            <span class="material-symbols-outlined input-icon">
+              mail
+            </span>
+
+            <input id="email" type="email" formControlName="email" placeholder="you@example.com" autocomplete="email" />
+          </div>
+
+          @if (
+          registerForm.controls['email'].touched &&
+          registerForm.controls['email'].hasError('required')
+          ) {
+          <span class="field-error">Email address is required.</span>
+          }
+
+          @if (
+          registerForm.controls['email'].touched &&
+          registerForm.controls['email'].hasError('email')
+          ) {
+          <span class="field-error">Enter a valid email address.</span>
+          }
+        </div>
+
+        <!-- Password -->
+        <div class="form-field">
+          <label for="password">Password</label>
+
+          <div class="input-wrapper">
+            <span class="material-symbols-outlined input-icon">
+              lock
+            </span>
+
+            <input id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password"
+              placeholder="Create a password" autocomplete="new-password" />
+
+            <button type="button" class="password-toggle" (click)="showPassword.update(v => !v)"
+              [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'">
+              <span class="material-symbols-outlined">
+                {{ showPassword() ? 'visibility_off' : 'visibility' }}
+              </span>
+            </button>
+          </div>
+
+          <span class="field-hint">
+            At least 8 characters, including uppercase, lowercase and a number.
+          </span>
+
+          @if (
+          registerForm.controls['password'].touched &&
+          registerForm.controls['password'].invalid
+          ) {
+          <span class="field-error">
+            Please enter a valid password.
+          </span>
+          }
+        </div>
+
+        <!-- Confirm password -->
+        <div class="form-field">
+          <label for="confirmPassword">Confirm password</label>
+
+          <div class="input-wrapper">
+            <span class="material-symbols-outlined input-icon">
+              lock_reset
+            </span>
+
+            <input id="confirmPassword" [type]="showConfirmPassword() ? 'text' : 'password'"
+              formControlName="confirmPassword" placeholder="Re-enter your password" autocomplete="new-password" />
+
+            <button type="button" class="password-toggle" (click)="showConfirmPassword.update(v => !v)"
+              [attr.aria-label]="showConfirmPassword() ? 'Hide password' : 'Show password'">
+              <span class="material-symbols-outlined">
+                {{ showConfirmPassword() ? 'visibility_off' : 'visibility' }}
+              </span>
+            </button>
+          </div>
+
+          @if (
+          registerForm.hasError('passwordsMismatch') &&
+          registerForm.controls['confirmPassword'].touched
+          ) {
+          <span class="field-error">Passwords do not match.</span>
+          }
+        </div>
+
+        <!-- Terms -->
+        <label class="terms-option">
+          <input type="checkbox" formControlName="acceptTerms" />
+
+          <span>
+            I agree to the
+            <a href="#">Terms of Service</a>
+            and
+            <a href="#">Privacy Policy</a>.
+          </span>
+        </label>
+
+        @if (
+        registerForm.controls['acceptTerms'].touched &&
+        registerForm.controls['acceptTerms'].invalid
+        ) {
+        <span class="field-error terms-error">
+          Please accept the terms to continue.
+        </span>
+        }
+
+        @if (errorMessage()) {
+        <div class="form-alert error-alert" role="alert">
+          <span class="material-symbols-outlined">error</span>
+          {{ errorMessage() }}
+        </div>
+        }
+
+        @if (successMessage()) {
+        <div class="form-alert success-alert" role="status">
+          <span class="material-symbols-outlined">check_circle</span>
+          {{ successMessage() }}
+        </div>
+        }
+
+        <button type="submit" class="primary-button" [disabled]="loading()">
+          @if (loading()) {
+          <span class="loader"></span>
+          Creating account...
+          } @else {
+          Create account
+          <span class="material-symbols-outlined">
+            arrow_forward
+          </span>
+          }
+        </button>
+
+      </form>
+
+      <div class="form-bottom">
+        Already have an account?
+        <a routerLink="/login">Sign in</a>
+      </div>
+
+    </div>
+
+    <div class="panel-footer">
+      <a href="#">Privacy Policy</a>
+      <span>·</span>
+      <a href="#">Terms of Service</a>
+    </div>
+
+  </section>
+
+</div>

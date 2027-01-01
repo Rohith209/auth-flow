@@ -1,0 +1,77 @@
+@use '../login/login.scss';
+
+// Registration-specific refinements
+
+.auth-form-container {
+  max-width: 430px;
+}
+
+.form-heading {
+  margin-bottom: 22px;
+
+  h2 {
+    margin-top: 9px;
+  }
+}
+
+.form-divider {
+  margin: 20px 0;
+}
+
+.form-field {
+  margin-bottom: 16px;
+}
+
+.field-hint {
+  display: block;
+  margin-top: 7px;
+  color: var(--auth-text-secondary);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.terms-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 21px 0 7px;
+  color: var(--auth-text-secondary);
+  font-size: 11px;
+  line-height: 1.6;
+  cursor: pointer;
+
+  input {
+    flex-shrink: 0;
+    width: 15px;
+    height: 15px;
+    margin: 2px 0 0;
+    accent-color: var(--auth-primary);
+  }
+
+  a {
+    font-weight: 600;
+  }
+}
+
+.terms-error {
+  margin-bottom: 14px;
+}
+
+.success-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 16px;
+  padding: 12px;
+  border-radius: var(--auth-radius-sm);
+  background: color-mix(in srgb, var(--auth-success) 10%, transparent);
+  color: var(--auth-success);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 650px) {
+  .auth-form-container {
+    max-width: 430px;
+  }
+}

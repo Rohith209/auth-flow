@@ -1,0 +1,228 @@
+<div class="app-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <a class="brand" routerLink="/dashboard">
+      <span class="brand-mark">
+        <span class="material-symbols-outlined">shield_lock</span>
+      </span>
+      <span class="brand-name">AuthFlow</span>
+    </a>
+
+    <div class="sidebar-section">
+      <span class="sidebar-label">WORKSPACE</span>
+
+      <nav class="sidebar-nav">
+        <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span>Overview</span>
+        </a>
+
+        <a routerLink="/profile" routerLinkActive="active" class="nav-item">
+          <span class="material-symbols-outlined">person</span>
+          <span>My Profile</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-help">
+        <span class="material-symbols-outlined">verified_user</span>
+        <div>
+          <strong>Account secured</strong>
+          <span>Your account is protected.</span>
+        </div>
+      </div>
+
+      <button type="button" class="nav-item signout-button" (click)="signout()">
+        <span class="material-symbols-outlined">logout</span>
+        <span>Sign out</span>
+      </button>
+
+      <div class="sidebar-footer">
+        <span>AuthFlow</span>
+        <span>v1.0.0</span>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- Main content -->
+  <main class="main-content">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="breadcrumb">
+        <span>Workspace</span>
+        <span class="material-symbols-outlined">chevron_right</span>
+        <strong>Overview</strong>
+      </div>
+
+      <div class="topbar-user">
+        <div class="user-details">
+          <strong>{{ fullName() }}</strong>
+          <span>{{ email() }}</span>
+        </div>
+
+        <div class="avatar">
+          {{ initials() }}
+        </div>
+      </div>
+    </header>
+
+    <!-- Page content -->
+    <section class="page-content">
+
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">YOUR WORKSPACE</span>
+          <h1>Good to see you, {{ firstName() }}!</h1>
+          <p>Here's what's happening with your account.</p>
+        </div>
+
+        <a routerLink="/profile" class="outline-button">
+          <span class="material-symbols-outlined">person</span>
+          View profile
+        </a>
+      </div>
+
+      <!-- Welcome card -->
+      <section class="welcome-card">
+        <div class="welcome-content">
+          <span class="welcome-label">WELCOME TO AUTHFLOW</span>
+          <h2>Your account, all in one place.</h2>
+          <p>
+            Manage your personal information and keep track
+            of your account security.
+          </p>
+
+          <a routerLink="/profile" class="welcome-button">
+            Explore your profile
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="welcome-illustration">
+          <div class="illustration-circle">
+            <span class="material-symbols-outlined">shield_person</span>
+          </div>
+          <span class="illustration-check material-symbols-outlined">
+            check_circle
+          </span>
+        </div>
+      </section>
+
+      <!-- Overview cards -->
+      <div class="section-heading">
+        <div>
+          <h2>Account overview</h2>
+          <p>A quick look at your account information.</p>
+        </div>
+      </div>
+
+      <div class="overview-grid">
+
+        <article class="overview-card">
+          <div class="card-icon purple">
+            <span class="material-symbols-outlined">person</span>
+          </div>
+
+          <div>
+            <span class="card-label">Account status</span>
+            <strong>Active</strong>
+            <span class="card-description">Your account is available.</span>
+          </div>
+        </article>
+
+        <article class="overview-card">
+          <div class="card-icon green">
+            <span class="material-symbols-outlined">mark_email_read</span>
+          </div>
+
+          <div>
+            <span class="card-label">Email verification</span>
+            <strong>{{ emailVerified() ? 'Verified' : 'Pending' }}</strong>
+            <span class="card-description">
+              {{ emailVerified() ? 'Your email is confirmed.' : 'Verify your email address.' }}
+            </span>
+          </div>
+        </article>
+
+        <article class="overview-card">
+          <div class="card-icon blue">
+            <span class="material-symbols-outlined">calendar_month</span>
+          </div>
+
+          <div>
+            <span class="card-label">Member since</span>
+            <strong>
+              {{ memberSince() ? (memberSince() | date: 'MMM yyyy') : '—' }}
+            </strong>
+            <span class="card-description">Your registration date.</span>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Account information -->
+      <section class="account-section">
+
+        <div class="section-heading">
+          <div>
+            <h2>Your account</h2>
+            <p>Your personal account information.</p>
+          </div>
+
+          <a routerLink="/profile" class="text-link">
+            View details
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="account-card">
+
+          <div class="account-row">
+            <div class="account-icon">
+              <span class="material-symbols-outlined">person</span>
+            </div>
+
+            <div class="account-field">
+              <span>Full name</span>
+              <strong>{{ fullName() }}</strong>
+            </div>
+          </div>
+
+          <div class="account-row">
+            <div class="account-icon">
+              <span class="material-symbols-outlined">mail</span>
+            </div>
+
+            <div class="account-field">
+              <span>Email address</span>
+              <strong>{{ email() }}</strong>
+            </div>
+          </div>
+
+          <div class="account-row">
+            <div class="account-icon">
+              <span class="material-symbols-outlined">verified_user</span>
+            </div>
+
+            <div class="account-field">
+              <span>Verification status</span>
+              <strong>{{ emailVerified() ? 'Email verified' : 'Not verified' }}</strong>
+            </div>
+
+            <span class="status-badge" [class.verified]="emailVerified()">
+              {{ emailVerified() ? 'Verified' : 'Pending' }}
+            </span>
+          </div>
+
+        </div>
+      </section>
+
+    </section>
+
+  </main>
+</div>

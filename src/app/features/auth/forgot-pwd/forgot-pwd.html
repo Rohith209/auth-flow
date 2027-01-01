@@ -1,0 +1,156 @@
+<div class="auth-page">
+
+  <!-- Left branding panel -->
+  <section class="auth-brand-panel">
+
+    <a class="brand-logo" routerLink="/login">
+      <span class="brand-mark">A</span>
+      <span>Auth Flow</span>
+    </a>
+
+    <div class="brand-content">
+      <span class="brand-eyebrow">WE'VE GOT YOU</span>
+
+      <h1>
+        It happens.
+        <span>We've got your back.</span>
+      </h1>
+
+      <p>
+        Forgetting a password shouldn't keep you
+        away from your account. Let's get you back in.
+      </p>
+
+      <div class="brand-highlight">
+        <div class="highlight-icon">
+          <span class="material-symbols-outlined">
+            lock_reset
+          </span>
+        </div>
+
+        <div>
+          <strong>Simple account recovery</strong>
+          <span>Reset your password securely through email.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="brand-footer">
+      <span>© 2027 AuthFlow</span>
+      <span>Secure by design.</span>
+    </div>
+
+  </section>
+
+  <!-- Right recovery panel -->
+  <section class="auth-form-panel">
+
+    <div class="auth-form-container">
+
+      <a class="back-link" routerLink="/login">
+        <span class="material-symbols-outlined">
+          arrow_back
+        </span>
+        Back to sign in
+      </a>
+
+      <div class="recovery-icon">
+        <span class="material-symbols-outlined">
+          lock_reset
+        </span>
+      </div>
+
+      <div class="form-heading">
+        <span class="form-eyebrow">ACCOUNT RECOVERY</span>
+
+        <h2>Forgot password?</h2>
+
+        <p>
+          No worries. Enter the email address associated
+          with your account and we'll send you a reset link.
+        </p>
+      </div>
+
+      <form [formGroup]="forgotPasswordForm" (ngSubmit)="onSubmit()" novalidate>
+
+        <div class="form-field">
+          <label for="email">Email address</label>
+
+          <div class="input-wrapper">
+            <span class="material-symbols-outlined input-icon">
+              mail
+            </span>
+
+            <input id="email" type="email" formControlName="email" placeholder="you@example.com" autocomplete="email" />
+          </div>
+
+          @if (
+          forgotPasswordForm.controls.email.touched &&
+          forgotPasswordForm.controls.email.hasError('required')
+          ) {
+          <span class="field-error">Email address is required.</span>
+          }
+
+          @if (
+          forgotPasswordForm.controls.email.touched &&
+          forgotPasswordForm.controls.email.hasError('email')
+          ) {
+          <span class="field-error">Enter a valid email address.</span>
+          }
+        </div>
+
+        @if (errorMessage()) {
+        <div class="form-alert error-alert" role="alert">
+          <span class="material-symbols-outlined">error</span>
+          {{ errorMessage() }}
+        </div>
+        }
+
+        @if (successMessage()) {
+        <div class="form-alert success-alert" role="status">
+          <span class="material-symbols-outlined">check_circle</span>
+          <span>{{ successMessage() }}</span>
+        </div>
+        }
+
+        <button type="submit" class="primary-button" [disabled]="loading()">
+          @if (loading()) {
+          <span class="loader"></span>
+          Sending reset link...
+          } @else {
+          Send reset link
+          <span class="material-symbols-outlined">
+            arrow_forward
+          </span>
+          }
+        </button>
+
+      </form>
+
+      <div class="recovery-note">
+        <span class="material-symbols-outlined">
+          info
+        </span>
+
+        <p>
+          Check your inbox and spam folder for the
+          password recovery email.
+        </p>
+      </div>
+
+      <div class="form-bottom">
+        Remember your password?
+        <a routerLink="/login">Sign in</a>
+      </div>
+
+    </div>
+
+    <div class="panel-footer">
+      <a href="#">Privacy Policy</a>
+      <span>·</span>
+      <a href="#">Terms of Service</a>
+    </div>
+
+  </section>
+
+</div>
